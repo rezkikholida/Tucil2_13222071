@@ -1,5 +1,7 @@
 # Deskripsi
-Program ini merupakan implementasi awal pembacaan file 3D model berformat `.obj` menggunakan bahasa Go. Karena keterbatasan, algoritma *Divide and Conquer* (Octree) untuk *voxelization* secara penuh belum dapat terimplementasi. Saat ini, program mampu melakukan *parsing* file masukan, membaca data secara terstruktur, serta menghitung total jumlah titik koordinat (*Vertex*) dan sisi permukaan (*Face*) dari model 3D yang diberikan.
+Program ini merupakan implementasi algoritma *Divide and Conquer* untuk melakukan *voxelization* pada model 3D berformat `.obj`. Voxelization* adalah proses konversi objek 3D umum menjadi representasi yang tersusun dari kubus-kubus kecil (voxel) yang ukurannya seragam, menyerupai struktur balok pada *game* Minecraft. 
+Proses transformasi ini dilakukan dengan memanfaatkan struktur data Octree. Ruang 3D pembungkus objek (*bounding box*) akan dipotong menjadi 8 kubus yang lebih kecil secara rekursif. Pemotongan ini dilakukan berulang pada bagian yang bersinggungan dengan permukaan objek hingga mencapai tingkat kedalaman maksimum yang ditentukan oleh pengguna. Hasil akhirnya adalah sebuah file `.obj` baru yang memuat kumpulan koordinat voxel tersebut.
+
 
 # Requirement
 * Go (Golang) ter-*install* di sistem (versi 1.16 atau lebih baru).
